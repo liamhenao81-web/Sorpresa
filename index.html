@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una misión muy especial ✨</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="fondo-manchas">
+        <div class="mancha mancha-lila"></div>
+        <div class="mancha mancha-azul"></div>
+        <div class="mancha mancha-morada"></div>
+    </div>
+    <div id="decoracion-flotante"></div>
+
+    <main class="ventana-pc">
+        <div class="barra-superior">
+            <div class="controles-ventana">
+                <span class="punto rosa"></span>
+                <span class="punto lila"></span>
+                <span class="punto azul"></span>
+            </div>
+            <span class="titulo-ventana" id="titulo-barra">sistema_corazon.exe</span>
+            <span class="icono-estrella">✦</span>
+        </div>
+
+        <div class="contenido-ventana">
+            
+            <!-- PANTALLA 1: Inicio -->
+            <section id="pantalla-1" class="pantalla activa">
+                <div class="insignia">★ Paso 1 de 7 • Misión Secreta ★</div>
+                <h1>¡Hola! Tengo algo muy importante que preguntarte...</h1>
+                <p class="subtexto">Para comenzar, aplica o toca el botón de <strong>Sí</strong>.</p>
+                <div class="zona-botones">
+                    <button type="button" class="btn btn-principal" onclick="irAPantalla(2)">Sí ✨</button>
+                </div>
+            </section>
+
+            <!-- PANTALLA 2: Los 5 "No" -->
+            <section id="pantalla-2" class="pantalla">
+                <div class="insignia">Paso 2 de 7 • Prueba de intuición</div>
+                <h2>¿Quieres ser mi novia?</h2>
+                <p class="subtexto">Encuentra el correcto entre estas opciones...</p>
+                
+                <div class="grid-nos">
+                    <button type="button" class="btn btn-trampa" onclick="mostrarPerdiste(2)">No</button>
+                    <button type="button" class="btn btn-trampa" onclick="mostrarPerdiste(2)">No</button>
+                    <button type="button" class="btn btn-trampa" onclick="mostrarPerdiste(2)">No</button>
+                    <button type="button" class="btn btn-trampa" onclick="irAPantalla(3)">No</button>
+                    <button type="button" class="btn btn-trampa" onclick="mostrarPerdiste(2)">No</button>
+                </div>
+            </section>
+
+            <!-- PANTALLA 3: El dilema lógico -->
+            <section id="pantalla-3" class="pantalla">
+                <div class="insignia">Paso 3 de 7 • ¡Acertaste!</div>
+                <h2>Entonces... ¿no quieres ser mi novia?</h2>
+                <p class="subtexto">Piénsalo bien, es un dilema difícil...</p>
+                
+                <div class="zona-botones">
+                    <button type="button" class="btn btn-principal" onclick="resolverDilema('si')">Sí</button>
+                    <button type="button" class="btn btn-secundario" onclick="resolverDilema('no')">No</button>
+                </div>
+                <p id="mensaje-dilema" class="texto-destacado oculto"></p>
+            </section>
+
+            <!-- PANTALLA 4: 8 corazones con "Sí" -->
+            <section id="pantalla-4" class="pantalla">
+                <div class="insignia">Paso 4 de 7 • Campo minado de amor</div>
+                <h2>Entonces somos novios ahora 💜</h2>
+                <p class="subtexto">Busca el <strong>Sí</strong> verdadero entre los corazones (2 sirven, 2 están rotos y 4 son trampa).</p>
+                
+                <div class="campo-corazones" id="campo-corazones"></div>
+                <p id="aviso-corazon" class="aviso-suave"></p>
+            </section>
+
+            <!-- PANTALLA 5: El botón que se mueve ("Si atrapas el coso, ya son novios") -->
+            <section id="pantalla-5" class="pantalla">
+                <div class="insignia">Paso 5 de 7 • ¡Casi lo logras!</div>
+                <h2>¡Espera! No tan rápido... 😜</h2>
+                <p class="subtexto">Si logras atrapar este botón que se mueve, <strong>ya somos novios oficialmente</strong>. ¡Intenta darle clic!</p>
+                
+                <div class="arena-movimiento" id="arena-movimiento">
+                    <button type="button" class="btn btn-escapista" id="btn-escapista">¡Ya somos novios! 💜</button>
+                </div>
+                <p id="contador-escapes" class="aviso-suave">Intentos de atraparlo: 0</p>
+            </section>
+
+            <!-- PANTALLA 6: Tu dedicatoria y pregunta de los colores -->
+            <section id="pantalla-6" class="pantalla">
+                <div class="insignia">Paso 6 de 7 • Un mensaje para ti</div>
+                <div class="tarjeta-dedicatoria">
+                    <p class="texto-dedicatoria">
+                        "Yo ya te creé una aplicación, y la iré mejorando poco a poco. Te amo con todo mi corazón, eres la mejor. 
+                        Tal vez somos amores platónicos y somos un amor recíproco muy extraño, y yo sé que si somos novios simplemente se va a formalizar y todo va a seguir igual, simplemente que con un nombre. 
+                        Entonces esto solamente es una prueba..."
+                    </p>
+                    <hr class="divisor-suave">
+                    <p class="pregunta-colores">Pero dime la verdad: <strong>¿te gustan los colores? Los elegí muy bien 🎨✨</strong></p>
+                    
+                    <div class="zona-botones" id="botones-colores">
+                        <button type="button" class="btn btn-principal" onclick="responderColores('me-encantan')">¡Me encantan! 💜💙</button>
+                        <button type="button" class="btn btn-secundario" onclick="responderColores('muy-bonitos')">Están súper bonitos ✨</button>
+                    </div>
+                    <p id="respuesta-colores" class="texto-destacado oculto"></p>
+                </div>
+            </section>
+
+            <!-- PANTALLA 7: Cartitas blancas con sello de corazón rojo -->
+            <section id="pantalla-7" class="pantalla">
+                <div class="insignia">Paso 7 de 7 • Correo especial</div>
+                <h2>Tienes cartitas por abrir ✉️</h2>
+                <p class="subtexto">Toca cada sobre blanco con sello rojo para leer lo que dice adentro:</p>
+                
+                <div class="grid-cartas" id="grid-cartas">
+                    <!-- Las cartas se generan con JavaScript -->
+                </div>
+
+                <div id="visor-carta" class="visor-carta oculto">
+                    <span class="sello-mini">❤️</span>
+                    <p id="texto-carta-abierta"></p>
+                </div>
+
+                <button type="button" id="btn-ir-final" class="btn btn-principal oculto" style="margin-top: 16px;" onclick="mostrarFinal()">
+                    Abrir último regalo ✨
+                </button>
+            </section>
+
+            <!-- PANTALLA FINAL -->
+            <section id="pantalla-final" class="pantalla">
+                <div class="cuadro-final">
+                    <div class="estrellas-final">✨ 💙 💜 ❤️ ✨</div>
+                    <h1>¡Felicidades, ahora somos novios!</h1>
+                    <p>Superaste todas las pruebas, atrapaste el botón y abriste todas mis cartitas. Prometo seguir mejorando esta app solo para ti.</p>
+                    <button type="button" class="btn btn-secundario" style="margin-top: 16px;" onclick="reiniciarJuego()">Volver a empezar ↺</button>
+                </div>
+            </section>
+
+            <!-- PANTALLA DE PERDISTE -->
+            <section id="pantalla-perdiste" class="pantalla">
+                <div class="caja-perdiste">
+                    <span class="emoji-grande">💔</span>
+                    <h2>¡Perdiste!</h2>
+                    <p class="texto-perdiste">Perdiste, perdiste, perdiste... Ese botón era una trampa.</p>
+                    <button type="button" class="btn btn-secundario" id="btn-reintentar">Intentar de nuevo</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // 1. Decoración flotante en el fondo
+        function crearDecoracionFondo() {
+            const contenedor = document.getElementById("decoracion-flotante");
+            const simbolos = ["✦", "✧", "💜", "💙", "🤍", "⋆", "•"];
+            const colores = ["#b892ff", "#8cc3ff", "#d4b8ff", "#ffffff", "#a280e8"];
+
+            for (let i = 0; i < 36; i++) {
+                const span = document.createElement("span");
+                span.classList.add("elemento-flotante");
+                span.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+                span.style.left = Math.random() * 96 + "%";
+                span.style.top = Math.random() * 96 + "%";
+                span.style.fontSize = (Math.random() * 14 + 12) + "px";
+                span.style.color = colores[Math.floor(Math.random() * colores.length)];
+                span.style.animationDelay = (Math.random() * 3) + "s";
+                contenedor.appendChild(span);
+            }
+        }
+
+        // 2. Navegación entre pantallas
+        function ocultarTodasLasPantallas() {
+            document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("activa"));
+        }
+
+        function irAPantalla(numero) {
+            ocultarTodasLasPantallas();
+            const pantallaObjetivo = document.getElementById("pantalla-" + numero);
+            if (pantallaObjetivo) {
+                pantallaObjetivo.classList.add("activa");
+            }
+
+            const barra = document.getElementById("titulo-barra");
+            const titulos = {
+                1: "sistema_corazon.exe",
+                2: "pregunta_importante.exe",
+                3: "dilema_amoroso.exe",
+                4: "busca_el_si.exe",
+                5: "atrapa_el_amor.exe",
+                6: "dedicatoria_sincera.exe",
+                7: "cartitas_para_ti.exe"
+            };
+            barra.textContent = titulos[numero] || "sistema_corazon.exe";
+
+            if (numero === 4) generarCorazonesFinales();
+            if (numero === 5) iniciarBotonEscapista();
+            if (numero === 7) generarCartitas();
+        }
+
+        // 3. Pantalla de "Perdiste"
+        function mostrarPerdiste(nivelAnterior) {
+            ocultarTodasLasPantallas();
+            document.getElementById("titulo-barra").textContent = "error_404_amor.exe";
+            document.getElementById("pantalla-perdiste").classList.add("activa");
+
+            document.getElementById("btn-reintentar").onclick = function () {
+                irAPantalla(nivelAnterior);
+            };
+        }
+
+        // 4. Dilema lógico
+        function resolverDilema(eleccion) {
+            const mensaje = document.getElementById("mensaje-dilema");
+            mensaje.classList.remove("oculto");
+
+            if (eleccion === "si") {
+                mensaje.textContent = "Dijiste que SÍ quieres... ¡entonces somos novios ahora! 💜";
+            } else {
+                mensaje.textContent = "Dijiste que NO rechazas ser mi novia... ¡entonces somos novios ahora! 💙";
+            }
+
+            setTimeout(function () {
+                mensaje.classList.add("oculto");
+                irAPantalla(4);
+            }, 2200);
+        }
+
+        // 5. Los 8 corazones con "Sí"
+        function generarCorazonesFinales() {
+            const campo = document.getElementById("campo-corazones");
+            const aviso = document.getElementById("aviso-corazon");
+            campo.innerHTML = "";
+            aviso.textContent = "";
+
+            const tipos = ["sirve", "sirve", "no_sirve", "no_sirve", "perdiste", "perdiste", "perdiste", "perdiste"];
+            const mezclados = tipos.sort(() => Math.random() - 0.5);
+            const iconosCorazon = ["💜", "💙", "🩵", "🩷"];
+
+            mezclados.forEach((tipo, index) => {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "corazon-btn";
+
+                const colorCorazon = iconosCorazon[index % iconosCorazon.length];
+                boton.innerHTML = `
+                    <span class="corazon-forma">${colorCorazon}</span>
+                    <span class="corazon-texto">Sí</span>
+                `;
+
+                boton.onclick = function () {
+                    if (tipo === "sirve") {
+                        irAPantalla(5);
+                    } else if (tipo === "no_sirve") {
+                        boton.classList.add("corazon-roto");
+                        aviso.textContent = "¡Ups! Este 'Sí' está de adorno y no funciona, prueba otro corazón ✨";
+                    } else {
+                        mostrarPerdiste(4);
+                    }
+                };
+
+                campo.appendChild(boton);
+            });
+        }
+
+        // 6. Botón que se mueve ("Si atrapas el coso, ya son novios")
+        let escapes = 0;
+        function iniciarBotonEscapista() {
+            escapes = 0;
+            const btn = document.getElementById("btn-escapista");
+            const arena = document.getElementById("arena-movimiento");
+            const contador = document.getElementById("contador-escapes");
+            
+            btn.style.left = "50%";
+            btn.style.top = "50%";
+            btn.style.transform = "translate(-50%, -50%)";
+            contador.textContent = "¡Intenta atraparlo!";
+
+            function moverBoton(e) {
+                // Se escapa las primeras 5 veces para hacerlo gracioso, luego se deja atrapar
+                if (escapes < 5) {
+                    if (e) e.preventDefault();
+                    escapes++;
+                    const maxX = arena.clientWidth - btn.offsetWidth - 10;
+                    const maxY = arena.clientHeight - btn.offsetHeight - 10;
+                    const nuevoX = Math.max(10, Math.floor(Math.random() * maxX));
+                    const nuevoY = Math.max(10, Math.floor(Math.random() * maxY));
+
+                    btn.style.transform = "none";
+                    btn.style.left = nuevoX + "px";
+                    btn.style.top = nuevoY + "px";
+
+                    const frases = [
+                        "¡Uy, casi! Muy lenta 😜",
+                        "¡Por aquí no! Intenta otra vez 💜",
+                        "¡Casi me atrapas!",
+                        "Un poquito más rápido... ✨",
+                        "¡Vale, ya me cansé de correr! Ahora sí atrápame 💙"
+                    ];
+                    contador.textContent = frases[escapes - 1];
+                }
+            }
+
+            // En ordenador huye al pasar el ratón; en móvil huye al tocarlo las primeras veces
+            btn.onmouseover = moverBoton;
+            btn.onclick = function (e) {
+                if (escapes < 5) {
+                    moverBoton(e);
+                } else {
+                    irAPantalla(6);
+                }
+            };
+        }
+
+        // 7. Respuesta a la pregunta de los colores
+        function responderColores(opcion) {
+            const resp = document.getElementById("respuesta-colores");
+            resp.classList.remove("oculto");
+            if (opcion === "me-encantan") {
+                resp.textContent = "¡Sabía que dirías eso! Lila, morado y azul pastel son la combinación perfecta 💜💙";
+            } else {
+                resp.textContent = "¡Verdad que sí! Tengo muy buen gusto para ti ✨";
+            }
+
+            setTimeout(() => {
+                resp.classList.add("oculto");
+                irAPantalla(7);
+            }, 2200);
+        }
+
+        // 8. Cartitas blancas con sello de corazón rojo
+        function generarCartitas() {
+            const grid = document.getElementById("grid-cartas");
+            const visor = document.getElementById("visor-carta");
+            const textoVisor = document.getElementById("texto-carta-abierta");
+            const btnFinal = document.getElementById("btn-ir-final");
+
+            grid.innerHTML = "";
+            visor.classList.add("oculto");
+            btnFinal.classList.add("oculto");
+
+            const mensajesCartas = [
+                { titulo: "Carta 1", texto: "Eres la mejor persona que pude haber conocido. ✨" },
+                { titulo: "Carta 2", texto: "Te quiero muchísimo, más de lo que imaginas. 💜" },
+                { titulo: "Carta 3", texto: "Muchos besos para ti 😘💋" },
+                { titulo: "Carta 4", texto: "Un abrazo gigante de esos que reinician el día. 🤗💙" },
+                { titulo: "Carta 5", texto: "Contigo todo se siente bonito, tranquilo y especial. 🌸" },
+                { titulo: "Carta 6", texto: "Gracias por existir y por ser tú. ❤️" }
+            ];
+
+            let abiertas = 0;
+
+            mensajesCartas.forEach((carta) => {
+                const sobre = document.createElement("button");
+                sobre.type = "button";
+                sobre.className = "sobre-blanco";
+                sobre.innerHTML = `
+                    <div class="solapa-sobre"></div>
+                    <div class="sello-rojo">❤️</div>
+                    <span class="etiqueta-sobre">${carta.titulo}</span>
+                `;
+
+                sobre.onclick = function () {
+                    if (!sobre.classList.contains("abierto")) {
+                        sobre.classList.add("abierto");
+                        abiertas++;
+                    }
+                    visor.classList.remove("oculto");
+                    textoVisor.textContent = carta.texto;
+
+                    // Cuando abra al menos 3 (o todas), aparece el botón para el cuadro final
+                    if (abiertas >= mensajesCartas.length) {
+                        btnFinal.classList.remove("oculto");
+                    }
+                };
+
+                grid.appendChild(sobre);
+            });
+        }
+
+        // 9. Pantalla Final y Reinicio
+        function mostrarFinal() {
+            ocultarTodasLasPantallas();
+            document.getElementById("titulo-barra").textContent = "novios_oficialmente.exe 💜";
+            document.getElementById("pantalla-final").classList.add("activa");
+        }
+
+        function reiniciarJuego() {
+            irAPantalla(1);
+        }
+
+        crearDecoracionFondo();
+    </script>
+</body>
+</html>

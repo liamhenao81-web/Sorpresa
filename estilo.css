@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+    --blanco-puro: #ffffff;
+    --fondo-base: #fbfaff;
+    --lila-pastel: #e6d9ff;
+    --morado-clarito: #efe7ff;
+    --morado-medio: #b594ff;
+    --morado-oscuro: #5c438a;
+    --azul-pastel: #d4e8ff;
+    --rojo-sello: #e63946;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--fondo-base);
+    background-image: radial-gradient(#cbb8f5 1.4px, transparent 1.4px),
+                      radial-gradient(#b3d4fc 1.4px, var(--fondo-base) 1.4px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--morado-oscuro);
+}
+
+/* Manchas pastel difuminadas */
+.fondo-manchas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.mancha {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.65;
+}
+
+.mancha-lila { width: 380px; height: 380px; background: #dfc7ff; top: -60px; left: -50px; }
+.mancha-azul { width: 420px; height: 420px; background: #cbe4ff; bottom: -80px; right: -60px; }
+.mancha-morada { width: 300px; height: 300px; background: #e9d5ff; top: 45%; left: 60%; }
+
+/* Estrellas y corazones flotantes */
+#decoracion-flotante {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.elemento-flotante {
+    position: absolute;
+    user-select: none;
+    animation: flotarSuave 4s ease-in-out infinite alternate;
+}
+
+@keyframes flotarSuave {
+    from { transform: translateY(0px) rotate(-5deg); }
+    to { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Ventana estilo computador */
+.ventana-pc {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+    background: var(--morado-clarito);
+    border: 3px solid var(--blanco-puro);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(142, 112, 199, 0.22),
+                0 0 0 2px #d8c6ff;
+    overflow: hidden;
+}
+
+.barra-superior {
+    background: linear-gradient(90deg, #decbff, #cde3ff);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--blanco-puro);
+}
+
+.controles-ventana { display: flex; gap: 7px; }
+.punto { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--blanco-puro); }
+.punto.rosa { background: #f3b8ff; }
+.punto.lila { background: #c5a3ff; }
+.punto.azul { background: #9ecbff; }
+
+.titulo-ventana { font-size: 0.9rem; font-weight: 700; color: var(--morado-oscuro); }
+.icono-estrella { color: var(--blanco-puro); font-size: 1.1rem; }
+
+.contenido-ventana {
+    padding: 28px 24px;
+    text-align: center;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pantalla { display: none; animation: aparecer 0.35s ease; }
+.pantalla.activa { display: block; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.insignia {
+    display: inline-block;
+    background: var(--blanco-puro);
+    color: #7c5eb8;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 8px rgba(150, 120, 210, 0.12);
+}
+
+h1, h2 {
+    font-size: 1.48rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: #4b3378;
+}
+
+.subtexto {
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+    color: #6b5299;
+}
+
+/* Botones generales */
+.zona-botones {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: 2px solid var(--blanco-puro);
+    padding: 11px 24px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 14px rgba(138, 108, 196, 0.2);
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-principal {
+    background: linear-gradient(135deg, #c7a6ff, #9ec9ff);
+    color: #3f2869;
+}
+
+.btn-secundario {
+    background: var(--blanco-puro);
+    color: #6d4ea8;
+}
+
+.grid-nos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-trampa {
+    background: var(--blanco-puro);
+    color: var(--morado-oscuro);
+    padding: 11px 22px;
+    border-radius: 14px;
+}
+
+.btn-trampa:hover { background: #e1d2ff; }
+
+.texto-destacado {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    font-weight: 700;
+    color: #53368a;
+}
+
+.oculto { display: none !important; }
+
+/* Campo de 8 corazones */
+.campo-corazones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 12px 0;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    border: 2px dashed #cbb5fa;
+}
+
+.corazon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 64px;
+    transition: transform 0.2s ease;
+}
+
+.corazon-btn:hover { transform: scale(1.12); }
+.corazon-forma { font-size: 3.3rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(145, 110, 210, 0.25)); }
+.corazon-texto {
+    position: absolute;
+    color: var(--blanco-puro);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: -3px;
+    text-shadow: 0 1px 3px rgba(70, 40, 120, 0.6);
+}
+.corazon-roto { opacity: 0.4; transform: scale(0.9); cursor: not-allowed; }
+
+.aviso-suave {
+    min-height: 22px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #7c56bd;
+    margin-top: 6px;
+}
+
+/* Arena del botón que se mueve */
+.arena-movimiento {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px dashed #bfa5f7;
+    border-radius: 18px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.btn-escapista {
+    position: absolute;
+    background: linear-gradient(135deg, #b892ff, #8ec5ff);
+    color: #3a2263;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: left 0.22s ease, top 0.22s ease;
+}
+
+/* Dedicatoria */
+.tarjeta-dedicatoria {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid var(--blanco-puro);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 20px rgba(130, 100, 190, 0.12);
+}
+
+.texto-dedicatoria {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #4f377a;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.divisor-suave {
+    border: none;
+    border-top: 1.5px dashed #d3c0fa;
+    margin: 14px 0;
+}
+
+.pregunta-colores {
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+    color: #5b3e91;
+}
+
+/* Cartitas blancas con sello de corazón rojo */
+.grid-cartas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 10px 0 14px;
+}
+
+.sobre-blanco {
+    position: relative;
+    background: var(--blanco-puro);
+    border: 2px solid #e2d6ff;
+    border-radius: 12px;
+    height: 82px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(120, 95, 175, 0.14);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sobre-blanco:hover {
+    transform: translateY(-3px);
+    border-color: #b794ff;
+}
+
+.solapa-sobre {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    background: linear-gradient(180deg, #f4efff, #ffffff);
+    clip-path: polygon(0 0, 50% 85%, 100% 0);
+    border-bottom: 1px solid #e5daff;
+}
+
+.sello-rojo {
+    position: relative;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    background: #ffe5e8;
+    border: 1.5px solid var(--rojo-sello);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 5px rgba(230, 57, 70, 0.25);
+}
+
+.etiqueta-sobre {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #6b509c;
+}
+
+.sobre-blanco.abierto {
+    background: #f5f0ff;
+    opacity: 0.82;
+}
+
+.visor-carta {
+    background: var(--blanco-puro);
+    border: 2px solid #f7c5cc;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 6px;
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.12);
+    animation: aparecer 0.25s ease;
+}
+
+.sello-mini {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+#texto-carta-abierta {
+    font-weight: 700;
+    color: #4f357d;
+    font-size: 1rem;
+}
+
+/* Pantalla Perdiste y Cuadro Final */
+.caja-perdiste {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 24px;
+    border-radius: 18px;
+    border: 2px solid #d7c2ff;
+}
+
+.emoji-grande { font-size: 3rem; display: block; margin-bottom: 10px; }
+.texto-perdiste { margin-bottom: 20px; font-weight: 600; }
+
+.cuadro-final {
+    background: linear-gradient(145deg, #ffffff, #e8dcff, #dcecff);
+    border: 3px solid var(--blanco-puro);
+    border-radius: 20px;
+    padding: 28px 20px;
+    box-shadow: inset 0 0 18px rgba(181, 148, 255, 0.3),
+                0 10px 25px rgba(120, 90, 180, 0.18);
+}
+
+.estrellas-final { font-size: 1.6rem; margin-bottom: 10px; }
+
+@media (max-width: 480px) {
+    .campo-corazones { grid-template-columns: repeat(2, 1fr); }
+    .grid-cartas { grid-template-columns: repeat(2, 1fr); }
+    h1, h2 { font-size: 1.28rem; }
+}
